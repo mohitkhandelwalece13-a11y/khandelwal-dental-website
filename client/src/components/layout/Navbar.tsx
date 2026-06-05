@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'wouter';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import Logo from '/Users/mohitkhandelwal/Documents/logo.svg';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -46,12 +47,14 @@ const Navbar = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between py-4">
           {/* Logo */}
-          <div className="flex items-center">
-            <Link href="/" className="text-primary font-poppins font-bold text-2xl">
-              <span className="text-[#ff9800]">Khandelwal</span> Dental
+          <div className="flex items-center space-x-2">
+            <Link href="/" className="flex items-center">
+              <img src={Logo} alt="Khandelwal Dental Logo" className="h-10 w-auto" />
+              <span className="text-primary font-poppins font-bold text-2xl ml-2">
+                <span className="text-[#ff9800]">Khandelwal</span> Dental
+              </span>
             </Link>
           </div>
-
           {/* Desktop Navigation */}
           <nav className="hidden md:flex space-x-8">
             <Link href="/">

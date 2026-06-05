@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Facebook, Instagram, Twitter, Linkedin, MapPin, Phone, Mail, Clock } from "lucide-react";
+import Logo from '/Users/mohitkhandelwal/Documents/logo.svg'; // Import the logo
 
 const Footer = () => {
   // Function to scroll to a section
@@ -21,10 +22,14 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Clinic Info Section */}
           <div>
-            <h3 className="font-poppins font-semibold text-xl mb-4">
-              <span className="text-[#ff9800]">Khandelwal</span> Dental
-            </h3>
-            <p className="text-gray-300 mb-4">
+            <div className="flex items-center space-x-2 mb-4">
+              <img src={Logo} alt="Khandelwal Dental Logo" className="h-12 w-auto" /> {/* Add logo */}
+              <h3 className="font-poppins font-semibold text-2xl">
+                <span className="text-[#ff9800]">Khandelwal</span> 
+                <span className="text-blue-500"> Dental</span> 
+              </h3>
+            </div>
+            <p className="text-gray-700 mb-4">
               Your trusted partner for comprehensive dental care and beautiful smiles. 
               Led by Dr. Neha Garg, we provide exceptional dental services in a comfortable environment.
             </p>
@@ -46,13 +51,13 @@ const Footer = () => {
           
           {/* Quick Links Section */}
           <div>
-            <h3 className="font-poppins font-semibold text-xl mb-4">Quick Links</h3>
+            <h3 className="font-poppins font-semibold text-xl mb-4 text-black">Quick Links</h3>
             <ul className="space-y-2">
               <li>
                 <a 
                   href="#home" 
                   onClick={(e) => { e.preventDefault(); scrollToSection('home'); }}
-                  className="text-gray-300 hover:text-white transition-colors"
+                  className="text-gray-700 hover:text-black transition-colors"
                 >
                   Home
                 </a>
@@ -61,7 +66,7 @@ const Footer = () => {
                 <a 
                   href="#about" 
                   onClick={(e) => { e.preventDefault(); scrollToSection('about'); }}
-                  className="text-gray-300 hover:text-white transition-colors"
+                  className="text-gray-700 hover:text-black transition-colors"
                 >
                   About Us
                 </a>
@@ -70,7 +75,7 @@ const Footer = () => {
                 <a 
                   href="#services" 
                   onClick={(e) => { e.preventDefault(); scrollToSection('services'); }}
-                  className="text-gray-300 hover:text-white transition-colors"
+                  className="text-gray-700 hover:text-black transition-colors"
                 >
                   Our Services
                 </a>
@@ -79,7 +84,7 @@ const Footer = () => {
                 <a 
                   href="#gallery" 
                   onClick={(e) => { e.preventDefault(); scrollToSection('gallery'); }}
-                  className="text-gray-300 hover:text-white transition-colors"
+                  className="text-gray-700 hover:text-black transition-colors"
                 >
                   Gallery
                 </a>
@@ -88,7 +93,7 @@ const Footer = () => {
                 <a 
                   href="#testimonials" 
                   onClick={(e) => { e.preventDefault(); scrollToSection('testimonials'); }}
-                  className="text-gray-300 hover:text-white transition-colors"
+                  className="text-gray-700 hover:text-black transition-colors"
                 >
                   Testimonials
                 </a>
@@ -97,7 +102,7 @@ const Footer = () => {
                 <a 
                   href="#contact" 
                   onClick={(e) => { e.preventDefault(); scrollToSection('contact'); }}
-                  className="text-gray-300 hover:text-white transition-colors"
+                  className="text-gray-700 hover:text-black transition-colors"
                 >
                   Contact Us
                 </a>
@@ -107,13 +112,13 @@ const Footer = () => {
           
           {/* Services Section */}
           <div>
-            <h3 className="font-poppins font-semibold text-xl mb-4">Our Services</h3>
+            <h3 className="font-poppins font-semibold text-xl mb-4 text-black">Our Services</h3>
             <ul className="space-y-2">
               <li>
                 <a 
                   href="#services" 
                   onClick={(e) => { e.preventDefault(); scrollToSection('services'); }} 
-                  className="text-gray-300 hover:text-white transition-colors"
+                  className="text-gray-700 hover:text-black transition-colors"
                 >
                   Dental Implants
                 </a>
@@ -122,7 +127,7 @@ const Footer = () => {
                 <a 
                   href="#services" 
                   onClick={(e) => { e.preventDefault(); scrollToSection('services'); }} 
-                  className="text-gray-300 hover:text-white transition-colors"
+                  className="text-gray-700 hover:text-black transition-colors"
                 >
                   Cosmetic Dentistry
                 </a>
@@ -131,7 +136,7 @@ const Footer = () => {
                 <a 
                   href="#services" 
                   onClick={(e) => { e.preventDefault(); scrollToSection('services'); }} 
-                  className="text-gray-300 hover:text-white transition-colors"
+                  className="text-gray-700 hover:text-black transition-colors"
                 >
                   Root Canal Treatment
                 </a>
@@ -140,7 +145,7 @@ const Footer = () => {
                 <a 
                   href="#services" 
                   onClick={(e) => { e.preventDefault(); scrollToSection('services'); }} 
-                  className="text-gray-300 hover:text-white transition-colors"
+                  className="text-gray-700 hover:text-black transition-colors"
                 >
                   Orthodontic Treatment
                 </a>
@@ -149,7 +154,7 @@ const Footer = () => {
                 <a 
                   href="#services" 
                   onClick={(e) => { e.preventDefault(); scrollToSection('services'); }} 
-                  className="text-gray-300 hover:text-white transition-colors"
+                  className="text-gray-700 hover:text-black transition-colors"
                 >
                   Teeth Whitening
                 </a>
@@ -158,7 +163,7 @@ const Footer = () => {
                 <a 
                   href="#services" 
                   onClick={(e) => { e.preventDefault(); scrollToSection('services'); }} 
-                  className="text-gray-300 hover:text-white transition-colors"
+                  className="text-gray-700 hover:text-black transition-colors"
                 >
                   Pediatric Dentistry
                 </a>
@@ -168,14 +173,14 @@ const Footer = () => {
           
           {/* Contact Information Section with Map */}
           <div>
-            <h3 className="font-poppins font-semibold text-xl mb-4">Contact Information</h3>
+            <h3 className="font-poppins font-semibold text-xl mb-4 text-black">Contact Information</h3>
             <ul className="space-y-3">
               <li className="flex items-start">
                 <a 
                   href={mapsUrl} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="flex items-start text-gray-300 hover:text-white transition-colors"
+                  className="flex items-start text-gray-700 hover:text-black transition-colors"
                 >
                   <MapPin className="text-[#ff9800] mr-3 mt-1 h-10 w-10" />
                   <span>
@@ -186,15 +191,15 @@ const Footer = () => {
               </li>
               <li className="flex items-center">
                 <Phone className="text-[#ff9800] mr-3 h-5 w-5" />
-                <a href="tel:+919876543210" className="text-gray-300 hover:text-white transition-colors">+91 98765 43210</a>
+                <a href="tel:+919876543210" className="text-gray-700 hover:text-black transition-colors">+91 9131463405</a>
               </li>
               <li className="flex items-center">
                 <Mail className="text-[#ff9800] mr-3 h-5 w-5" />
-                <a href="mailto:info@khandelwaldental.com" className="text-gray-300 hover:text-white transition-colors">info@khandelwaldental.com</a>
+                <a href="mailto:info@khandelwaldental.com" className="text-gray-700 hover:text-black transition-colors">info@khandelwaldental.com</a>
               </li>
               <li className="flex items-center">
                 <Clock className="text-[#ff9800] mr-3 h-5 w-5" />
-                <span className="text-gray-300">Mon - Sat: 9:00 AM - 8:00 PM</span>
+                <span className="text-gray-700">Mon - Sat: 9:00 AM - 8:00 PM</span>
               </li>
             </ul>
             
