@@ -5,6 +5,3 @@ services:
     runtime: node                  # Changed from static to node
     buildCommand: "npm install && npm run build"    # Installs your package dependencies
     startCommand: "npm run start"      # Launches your Node application server
-    
-    domains:
-      - khandelwaldental.in        # Mapped custom domain
