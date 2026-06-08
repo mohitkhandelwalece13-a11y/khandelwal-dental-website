@@ -1,0 +1,10 @@
+services:
+  - name: khandelwal-dental-website
+    type: web
+    env: static
+    staticPublishPath: client/build
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 16
