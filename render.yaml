@@ -1,7 +1,11 @@
-# Updated blueprint for Node.js Web Service backend
 services:
   - type: web
-    name: khandelwal-dental-backend
-    runtime: node                  # Changed from static to node
-    buildCommand: "npm install && npm run build"    # Installs your package dependencies
-    startCommand: "npm run start"      # Launches your Node application server
+    name: khandelwal-dental
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
