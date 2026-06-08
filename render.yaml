@@ -1,9 +1,11 @@
 services:
-  - name: khandelwal-dental-website
-    type: web
-    env: static
-    staticPublishPath: client/build
+  - type: web
+    name: khandelwal-dental-website
+    runtime: node
     buildCommand: npm install && npm run build
+    startCommand: NODE_ENV=production node dist/index.js
     envVars:
       - key: NODE_VERSION
-        value: 16
+        value: "20"
+      - key: DATABASE_URL
+        sync: false
