@@ -1,11 +1,21 @@
+databases:
+  - name: dental-db
+    plan: free
+    databaseName: dental_clinic
+    user: db_admin
+
 services:
   - type: web
     name: khandelwal-dental-website
-    runtime: node
+    env: node
+    plan: free
+    region: oregon
     buildCommand: npm install && npm run build
     startCommand: NODE_ENV=production node dist/index.js
     envVars:
       - key: NODE_VERSION
         value: "20"
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: dental-db
+          property: connectionString
