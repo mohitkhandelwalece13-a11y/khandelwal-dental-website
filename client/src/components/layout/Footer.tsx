@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Facebook, Instagram, Twitter, Linkedin, MapPin, Phone, Mail, Clock } from "lucide-react";
-import Logo from '/Users/mohitkhandelwal/Documents/logo.svg'; // Import the logo
+import Logo from '../../logo.svg'; // Import the logo
 
 const Footer = () => {
   // Function to scroll to a section
