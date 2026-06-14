@@ -1,6 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { Phone, Mail, Clock, MapPin } from "lucide-react";
 import { CLINIC_INFO } from "@/lib/constants";
+import Slider from "react-slick"; // Import the Slider component
+import "slick-carousel/slick/slick.css"; // Import slick-carousel CSS
+import "slick-carousel/slick/slick-theme.css"; // Import slick-carousel theme CSS
+import Clinic1 from "../../images/Clinic_1.jpg";
+import Clinic2 from "../../images/Clinc_2.jpg";
+import Clinic3 from "../../images/Clinic_3.jpg";
 
 const HeroSection = () => {
   // Function to scroll to appointment section
@@ -19,13 +25,24 @@ const HeroSection = () => {
     }
   };
 
+   // Slider settings for react-slick
+   const sliderSettings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 3000,
+  };
+
   return (
     <section id="home" className="relative bg-[#f5f7fa] py-16 md:py-24">
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row items-center">
           <div className="md:w-1/2 mb-8 md:mb-0">
             <h1 className="font-poppins font-bold text-3xl md:text-4xl lg:text-5xl mb-4 text-gray-dark">
-              Welcome to <span className="text-primary">Khandelwal Dental</span> & Implant Center
+              Welcome to <span className="text-primary">Khandelwal Dental</span> & Implant Center | <span className="text-primary">Best Dental Clinic In Noida</span>
             </h1>
             <p className="text-gray-medium text-lg mb-6">
               Exceptional dental care with a gentle touch. Experience the finest in dental health services led by <span className="font-semibold">{CLINIC_INFO.doctor}</span>.
@@ -47,21 +64,23 @@ const HeroSection = () => {
             </div>
           </div>
           <div className="md:w-1/2">
-            <div className="relative rounded-lg overflow-hidden shadow-xl">
-              <img 
-                src="https://images.unsplash.com/photo-1629909615184-74f495363b67?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                alt="Modern dental clinic with advanced equipment" 
-                className="w-full h-auto"
-              />
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-primary to-transparent p-6">
-                <div className="bg-white bg-opacity-90 p-4 rounded-lg shadow-lg">
-                  <p className="text-gray-dark font-poppins text-lg italic">
-                    "Our mission is to provide exceptional dental care in a comfortable environment with the latest technology."
-                  </p>
-                  <p className="text-primary font-semibold mt-2">- {CLINIC_INFO.doctor}</p>
-                </div>
+          {/* Carousel Section */}
+          <Slider {...sliderSettings}>
+              <div>
+                <img
+                  src={Clinic1}
+                  alt="Dental Clinic 1"
+                  className="w-full h-auto rounded-lg shadow-lg"
+                />
               </div>
-            </div>
+              <div>
+                <img
+                  src={Clinic3}
+                  alt="Dental Clinic 3"
+                  className="w-full h-auto rounded-lg shadow-lg"
+                />
+              </div>
+            </Slider>
           </div>
         </div>
       </div>
@@ -95,7 +114,7 @@ const HeroSection = () => {
               <MapPin className="text-primary text-xl mr-3" />
               <div>
                 <p className="text-gray-light text-sm">Location</p>
-                <p className="font-poppins font-medium">New Delhi, India</p>
+                <p className="font-poppins font-medium">Sector 110, Noida</p>
               </div>
             </div>
           </div>
