@@ -34,7 +34,17 @@ const HeroSection = () => {
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 3000,
+    responsive: [
+      {
+        breakpoint: 768, // For mobile devices
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+        },
+      },
+    ],
   };
+
 
   return (
     <section id="home" className="relative bg-[#f5f7fa] py-16 md:py-24">
@@ -63,7 +73,7 @@ const HeroSection = () => {
               </Button>
             </div>
           </div>
-          <div className="md:w-1/2">
+          <div className="md:w-1/2 w-full">
           {/* Carousel Section */}
           <Slider {...sliderSettings}>
               <div>
